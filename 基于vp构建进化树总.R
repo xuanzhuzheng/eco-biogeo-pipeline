@@ -6,7 +6,7 @@ library(V.PhyloMaker2)
 library(ape)
 
 # ---- 1. 读数据 ----
-sp <- read.csv("E:/郑老师/处理文件/latinspecies_corrected.csv",
+sp <- read.csv("E:/your/file_path/latinspecies_corrected.csv",
                stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 
 # ---- 2. 去重（Pieris_japonica / Rubus_fockeanus 各重复一次）----
@@ -54,7 +54,7 @@ if (length(missed) > 0) {
 }
 
 # ---- 7. 保存 ----
-outdir <- "E:/郑老师/结果/区域进化树"
+outdir <- "E:/your/file_path"
 if (!dir.exists(outdir)) dir.create(outdir, recursive = TRUE)
 
 write.tree(tree.binary, paste0(outdir, "/phylo_tree_LCVP_S3.nwk"))
